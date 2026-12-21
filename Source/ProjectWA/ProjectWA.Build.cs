@@ -26,19 +26,12 @@ public class ProjectWA : ModuleRules
 
 		PublicIncludePaths.AddRange(new string[] {
 			"ProjectWA",
-			"ProjectWA/Variant_Platforming",
-			"ProjectWA/Variant_Platforming/Animation",
 			"ProjectWA/Variant_Combat",
 			"ProjectWA/Variant_Combat/AI",
 			"ProjectWA/Variant_Combat/Animation",
 			"ProjectWA/Variant_Combat/Gameplay",
 			"ProjectWA/Variant_Combat/Interfaces",
-			"ProjectWA/Variant_Combat/UI",
-			"ProjectWA/Variant_SideScrolling",
-			"ProjectWA/Variant_SideScrolling/AI",
-			"ProjectWA/Variant_SideScrolling/Gameplay",
-			"ProjectWA/Variant_SideScrolling/Interfaces",
-			"ProjectWA/Variant_SideScrolling/UI"
+			"ProjectWA/Variant_Combat/UI"
 		});
 
 		// Uncomment if you are using Slate UI
