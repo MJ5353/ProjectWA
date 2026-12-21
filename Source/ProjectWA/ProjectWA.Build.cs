@@ -34,12 +34,12 @@ public class ProjectWA : ModuleRules
 			"ProjectWA/Variant_Combat/UI"
 		});
 
-		// Uncomment if you are using Slate UI
+		// Slate UI를 사용할 때 아래 의존성을 활성화한다.
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
 
-		// Uncomment if you are using online features
+		// 온라인 기능을 사용할 때 아래 의존성을 활성화한다.
 		// PrivateDependencyModuleNames.Add("OnlineSubsystem");
 
-		// To include OnlineSubsystemSteam, add it to the plugins section in your uproject file with the Enabled attribute set to true
+		// Steam 연동 시 .uproject의 플러그인 목록에서 OnlineSubsystemSteam을 활성화한다.
 	}
 }

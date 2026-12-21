@@ -23,6 +23,11 @@ UE 5.9 Third Person C++ 템플릿 기반의 와이어 공중 액션 프로젝트
 - 추적하는 `.uasset`과 `.umap`은 Git LFS로 관리한다. `Content/Developers/`와 `Content/Collections/`는 제외한다.
 
 ## Unreal C++
-- [공통 C++ 규약](https://github.com/MJ5353/Records/blob/main/_AI/Rules/code_style_cpp.md)을 따른다.
-- 프로젝트 접두사는 `WA`, API 매크로는 `PROJECTWA_API`를 사용한다.
+- C++ 작업 전에 `C:\Users\PC\Desktop\Records\_AI\Rules\code_style_cpp.md`를 읽고 따른다.
+  - 로컬 원본이 없으면 [GitHub의 공통 C++ 규약](https://github.com/MJ5353/Records/blob/main/_AI/Rules/code_style_cpp.md)을 참조한다.
+- 클래스·구조체·열거형은 Unreal 타입 접두사 뒤에 `WA`를 붙인다.
+  - 예: `AWACharacter`, `UWAWireComponent`, `FWAWireData`, `EWAState`
+- 파일명은 Unreal 타입 접두사를 빼고 `WA`로 시작한다. 예: `WACharacter.h`, `WAWireComponent.cpp`
+- 프로젝트·모듈·빌드 타깃 이름에는 `ProjectWA`를 유지하고 API 매크로는 `PROJECTWA_API`를 사용한다.
+- 코드 주석은 한국어로 간결하게 쓴다. 저작권·라이선스 고지는 원문을 유지한다.
 - 파일 인코딩은 UTF-8(BOM 없음)으로 통일한다.

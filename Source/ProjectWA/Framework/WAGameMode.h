@@ -5,21 +5,15 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
-#include "ProjectWAGameMode.generated.h"
+#include "WAGameMode.generated.h"
 
-/**
- *  Simple GameMode for a third person game
- */
+// ==================================================
+
 UCLASS(abstract)
-class AProjectWAGameMode : public AGameModeBase
+class AWAGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 
 public:
-	
-	/** Constructor */
-	AProjectWAGameMode();
+	AWAGameMode();
 };
-
-
-

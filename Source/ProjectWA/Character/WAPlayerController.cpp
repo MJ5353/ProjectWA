@@ -1,68 +1,51 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
-
-
-#include "ProjectWAPlayerController.h"
+#include "WAPlayerController.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
 #include "InputMappingContext.h"
 #include "Blueprint/UserWidget.h"
-#include "ProjectWA.h"
+#include "ProjectWA/ProjectWA.h"
 #include "Widgets/Input/SVirtualJoystick.h"
 
-void AProjectWAPlayerController::BeginPlay()
+// ==================================================
+
+void AWAPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// only spawn touch controls on local player controllers
+	// 원격 플레이어의 터치 UI가 이 화면에 표시되지 않도록 한다.
 	if (IsLocalPlayerController() && ShouldUseTouchControls())
 	{
-		// spawn the mobile controls widget
 		MobileControlsWidget = CreateWidget<UUserWidget>(this, MobileControlsWidgetClass);
 
 		if (MobileControlsWidget)
-		{
-			// add the controls to the player screen
 			MobileControlsWidget->AddToPlayerScreen(0);
-
-		} else {
-
+		else
 			UE_LOG(LogProjectWA, Error, TEXT("Could not spawn mobile controls widget."));
-
-		}
-
 	}
 }
 
-void AProjectWAPlayerController::SetupInputComponent()
+void AWAPlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
 
-	// only add IMCs for local player controllers
 	if (IsLocalPlayerController())
 	{
-		// Add Input Mapping Contexts
 		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer()))
 		{
 			for (UInputMappingContext* CurrentContext : DefaultMappingContexts)
-			{
 				Subsystem->AddMappingContext(CurrentContext, 0);
-			}
 
-			// only add these IMCs if we're not using mobile touch input
+			// 터치 조작과 충돌하는 입력 매핑은 터치 UI를 쓰지 않을 때만 추가한다.
 			if (!ShouldUseTouchControls())
 			{
 				for (UInputMappingContext* CurrentContext : MobileExcludedMappingContexts)
-				{
 					Subsystem->AddMappingContext(CurrentContext, 0);
-				}
 			}
 		}
 	}
 }
 
-bool AProjectWAPlayerController::ShouldUseTouchControls() const
+bool AWAPlayerController::ShouldUseTouchControls() const
 {
-	// are we on a mobile platform? Should we force touch?
 	return SVirtualJoystick::ShouldDisplayTouchInterface() || bForceTouchControls;
 }
