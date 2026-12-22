@@ -3,6 +3,7 @@
 #include "Engine/LocalPlayer.h"
 #include "InputMappingContext.h"
 #include "Blueprint/UserWidget.h"
+#include "Camera/WAPlayerCameraRig.h"
 #include "ProjectWA/ProjectWA.h"
 #include "Widgets/Input/SVirtualJoystick.h"
 
@@ -43,6 +44,39 @@ void AWAPlayerController::SetupInputComponent()
 			}
 		}
 	}
+}
+
+void AWAPlayerController::OnPossess(APawn* InPawn)
+{
+	Super::OnPossess(InPawn);
+	
+	if (!IsLocalPlayerController() || !InPawn) // 내 화면을 담당하는 컨트롤러인지 확인
+		return;
+
+	if (!IsValid(CameraRig)) // 중복 생성 방지
+	{
+		const FVector Location(0.f, 0.f, 300.f);
+		const FRotator Rotation(-20.f, 0.f, 0.f);
+		
+		// 생성
+		CameraRig = GetWorld()->SpawnActor<AWAPlayerCameraRig>(Location, Rotation);
+	}
+	
+	if (IsValid(CameraRig))
+	{
+		CameraRig->SetOwner(this);
+		SetViewTarget(CameraRig);
+	}
+}
+
+void AWAPlayerController::SetViewTarget(class AActor* NewViewTarget, FViewTargetTransitionParams TransitionParams)
+{
+	Super::SetViewTarget(NewViewTarget, TransitionParams);
+}
+
+AActor* AWAPlayerController::GetViewTarget() const
+{
+	return Super::GetViewTarget();
 }
 
 bool AWAPlayerController::ShouldUseTouchControls() const
