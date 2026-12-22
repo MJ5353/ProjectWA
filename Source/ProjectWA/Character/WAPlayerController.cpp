@@ -58,8 +58,11 @@ void AWAPlayerController::OnPossess(APawn* InPawn)
 		const FVector Location(0.f, 0.f, 300.f);
 		const FRotator Rotation(-20.f, 0.f, 0.f);
 		
+		if (!CameraRigClass)
+			return;
+		
 		// 생성
-		CameraRig = GetWorld()->SpawnActor<AWAPlayerCameraRig>(Location, Rotation);
+		CameraRig = GetWorld()->SpawnActor<AWAPlayerCameraRig>(CameraRigClass, Location, Rotation);
 	}
 	
 	if (IsValid(CameraRig))

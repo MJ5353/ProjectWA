@@ -25,12 +25,15 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MJ - Setting")
 	TSubclassOf<UUserWidget> MobileControlsWidgetClass;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MJ - Setting")
+	TSubclassOf<AWAPlayerCameraRig> CameraRigClass;
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "MJ - Component")
 	TObjectPtr<UUserWidget> MobileControlsWidget;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "MJ - Public")
 	bool bForceTouchControls = false; // 모바일 기기 없이도 터치 UI를 시험할 수 있다.
-
+	
 	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category = "MJ - Runtime")
 	TObjectPtr<AWAPlayerCameraRig> CameraRig;
 	

@@ -4,6 +4,7 @@
 #include "GameFramework/Actor.h"
 #include "WAPlayerCameraRig.generated.h"
 
+class UCurveVector;
 class UCameraComponent;
 
 // ==================================================
@@ -16,6 +17,9 @@ class PROJECTWA_API AWAPlayerCameraRig : public AActor
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "MJ - Component")
 	TObjectPtr<UCameraComponent> CameraComponent;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MJ - Setting")
+	TObjectPtr<UCurveVector> CamOffsetCurve;
 	
 public:
 	AWAPlayerCameraRig(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
