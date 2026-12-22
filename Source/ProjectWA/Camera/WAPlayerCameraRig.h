@@ -20,6 +20,21 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MJ - Setting")
 	TObjectPtr<UCurveVector> CamOffsetCurve;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MJ - Setting", meta = (ClampMin = "0.1"))
+	float CollisionCheckRadius = 12.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MJ - Setting", meta = (ClampMin = "0"))
+	float SafetyMargin = 10.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MJ - Setting", meta = (ClampMin = "0.1"))
+	float InterpSpeedHit = 20.f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MJ - Setting", meta = (ClampMin = "0.1"))
+	float InterpSpeedRecover = 6.f;
+
+	UPROPERTY(Transient, VisibleInstanceOnly, BlueprintReadOnly, Category = "MJ - Runtime")
+	float CurrentCameraDistance = -1.f;
 	
 public:
 	AWAPlayerCameraRig(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
@@ -30,4 +45,7 @@ protected:
 
 public:
 	virtual void Tick(float DeltaTime) override;
+
+protected:
+	bool CheckCamCollision(const FVector& Start, const FVector& End, const APawn* TargetPawn, FHitResult* OutHit) const;
 };
