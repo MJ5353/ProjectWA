@@ -6,7 +6,7 @@
 
 AWAHero::AWAHero(const FObjectInitializer& ObjectInitializer)
 {
-	WireComponent = CreateDefaultSubobject<UWAHeroWireComponent>(" MJ - HeroWireComponent");
+	WireComponent = CreateDefaultSubobject<UWAHeroWireComponent>("WAHeroWireComponent");
 }
 
 void AWAHero::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

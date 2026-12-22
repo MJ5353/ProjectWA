@@ -21,12 +21,6 @@ class AWACharacter : public ACharacter
 {
 	GENERATED_BODY()
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
-	USpringArmComponent* CameraBoom;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
-	UCameraComponent* FollowCamera;
-
 protected:
 	// 키보드와 마우스의 입력 에셋은 자식 블루프린트에서 지정한다.
 	UPROPERTY(EditAnywhere, Category = "Input")
@@ -48,10 +42,8 @@ public:
 
 protected:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
-protected:
+	
 	void Move(const FInputActionValue& Value);
-
 	void Look(const FInputActionValue& Value);
 
 public:
@@ -67,9 +59,4 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoJumpEnd();
-
-public:
-	FORCEINLINE class USpringArmComponent* GetCameraBoom() const { return CameraBoom; }
-
-	FORCEINLINE class UCameraComponent* GetFollowCamera() const { return FollowCamera; }
 };
